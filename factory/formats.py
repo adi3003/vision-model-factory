@@ -6,11 +6,13 @@
 """
 import json
 import re
+import shutil
 import xml.etree.ElementTree as ElementTree
 import zlib
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
+from tempfile import TemporaryFile
 from zipfile import BadZipFile, ZipFile
 
 import yaml
@@ -47,6 +49,10 @@ def read_text(archive: ZipFile, path: str) -> str:
 
 
 def open_archive(file) -> ZipFile:
+    if hasattr(file, "read") and not hasattr(file, "seekable"):        # an upload in Python 3.10: ZipFile cannot use it directly
+        copy = TemporaryFile()
+        shutil.copyfileobj(file, copy)
+        file = copy
     try:
         return ZipFile(file)
     except (BadZipFile, OSError):
