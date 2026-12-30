@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+*.pyc
+# Your own photos, labels and models
+data/
+# Start models that Ultralytics downloads. Only the trained sample model belongs in the repository.
+*.pt
+!weights/*.pt
+kaggle_output/
+*.zip
+!samples/*.zip
+.DS_Store
