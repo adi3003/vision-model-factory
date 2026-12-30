@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision model factory</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Vision model factory</h1>
+  <p class="soft">Label photos, train a model that finds things, test it honestly, use it, and see when its quality drops.</p>
+  <div class="row"><label class="field">Project <select id="project"></select></label><button type="button" class="quiet" id="new-project">New project</button><button type="button" class="quiet" id="load-sample">Load the sample</button><button type="button" class="quiet" id="delete-project">Delete</button></div>
+  <p class="status" id="status" role="status"></p>
+  <div id="open-alerts"></div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main>
+  <div class="card" id="no-project" hidden><h2>No project yet</h2><p>Load the sample: photos of blood cells with labels, and a trained model. Or start your own project with a name and the things that the model shall find.</p></div>
+  <section id="photos">
+    <div class="grid">
+      <div class="card"><h2>Add photos</h2>
+        <label class="drop" id="photo-drop"><input type="file" accept="image/jpeg,image/png,image/webp,.zip" multiple><b>Choose photos or one ZIP file</b> or drop them here<br><span class="soft">JPG, PNG or WebP. A ZIP file can also have labels (YOLO, COCO or Pascal VOC).</span></label>
+        <div class="row"><label><input type="checkbox" id="together"> All from one video or one place</label></div>
+        <p class="soft">Photos that belong together stay on one side of the split. Otherwise the test would be too easy.</p>
+      </div>
+      <div class="card"><h2>What the project has</h2><div id="photo-counts"></div><p></p><div id="class-counts"></div>
+        <div class="row"><input type="text" id="class-name" maxlength="40" placeholder="Name of a new class"><button type="button" class="quiet" id="add-class">Add class</button></div></div>
+    </div>
+    <div class="card wide"><h2>Photos</h2>
+      <div class="row"><label class="field">State <select id="photo-state"><option value="">all</option><option value="new">not labelled</option><option value="labelled">labelled</option></select></label>
+      <label class="field">Side <select id="photo-side"><option value="">all</option><option>train</option><option>val</option><option>test</option></select></label></div>
+      <div class="gallery" id="gallery"></div>
+      <div class="row"><button type="button" class="quiet" id="page-back">Back</button><span id="page-number"></span><button type="button" class="quiet" id="page-on">Next</button></div>
+    </div>
+  </section>
+  <section id="label" hidden>
+    <div class="card wide"><h2 id="label-title">Label</h2>
+      <p class="soft">Choose a class, then draw a box around each thing with the mouse. Click a box to select it. <kbd>1</kbd> to <kbd>9</kbd> class, <kbd>Del</kbd> delete, <kbd>Enter</kbd> save and next. Boxes with a broken line are suggestions of the live model.</p>
+      <div class="classes" id="label-classes"></div><p></p>
+      <canvas class="board" id="label-board" hidden></canvas>
+      <div class="row"><button type="button" id="label-save">Save and next</button><button type="button" class="quiet" id="label-delete">Delete box</button><button type="button" class="quiet" id="label-suggest">Suggest boxes</button><button type="button" class="quiet" id="label-remove">Remove photo</button><button type="button" class="quiet" id="label-sort">Sort new photos: difficult ones first</button></div>
+      <p class="soft" id="label-work"></p>
+    </div>
+  </section>
+  <section id="models" hidden>
+    <div class="stack wide">
+      <div class="card"><h2>Train</h2><p>A training freezes the labels as a new version, learns from the training photos, and is then tested with the test photos, which it has never seen. The limits are in the tab Settings.</p>
+        <div class="row"><button type="button" id="train">Start a training</button></div><div id="training"></div></div>
+      <div class="card"><h2>Models</h2><div id="model-chart"></div><div id="model-list"></div></div>
+      <div class="card"><h2>Versions of the labels</h2><div id="version-list"></div></div>
+    </div>
+  </section>
+  <section id="use" hidden>
+    <div class="card wide"><h2>Use the live model</h2>
+      <label class="drop" id="use-drop"><input type="file" accept="image/jpeg,image/png,image/webp"><b>Choose a photo</b> or drop it here</label>
+      <div class="row"><button type="button" class="quiet" id="use-sample">Take a test photo of this project</button></div>
+      <p></p><canvas class="preview" id="use-board" hidden></canvas>
+      <p id="use-text"></p><div class="row" id="use-verdict" hidden><span>Is the answer right?</span><button type="button" class="quiet" id="use-right">Right</button><button type="button" class="quiet" id="use-wrong">Wrong</button></div>
+      <details><summary>For other programs</summary><pre id="use-address"></pre></details>
+    </div>
+  </section>
+  <section id="quality" hidden>
+    <div class="stack wide">
+      <div class="card"><h2>Alerts</h2><div id="quality-alerts"></div></div>
+      <div class="grid" style="padding-bottom:0"><div class="card"><h2>Photos per day</h2><div id="quality-photos"></div></div><div class="card"><h2>How sure the model is</h2><div id="quality-score"></div></div>
+      <div class="card"><h2>Brightness of the photos</h2><div id="quality-light"></div></div><div class="card"><h2>Time for an answer</h2><div id="quality-time"></div></div></div>
+      <div class="card"><h2>Last answers</h2><div id="quality-last"></div><div class="row"><a class="button quiet" id="quality-csv" download>Download all as CSV</a></div></div>
+    </div>
+  </section>
+  <section id="settings" hidden></section>
+</main>
+<script src="/static/ui.js"></script>
+<script src="/static/charts.js"></script>
+<script src="/static/photos.js"></script>
+<script src="/static/label.js"></script>
+<script src="/static/models.js"></script>
+<script src="/static/use.js"></script>
+<script src="/static/quality.js"></script>
+<script src="/static/settings.js"></script>
+<script src="/static/start.js"></script>
+</body>
+</html>
