@@ -173,7 +173,7 @@ An alert says "these photos are different", not "the answers are worse". Here th
 
 | Processor | Middle | 19 of 20 are faster than | First answer, with loading |
 |---|---|---|---|
-| Intel Xeon 2.0 GHz, 4 cores | 187 ms | 223 ms | 3.4 s |
+| Intel Xeon 2.0 GHz, 4 cores | 133 ms | 158 ms | 3.3 s |
 
 Not measured: other datasets, many users at the same time, and how much faster a person labels with a stopwatch.
 
